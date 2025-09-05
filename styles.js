@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { useFonts } from "expo-font";
+import dataSummary from './navigation/dataSummary';
 
 
 
@@ -75,6 +76,7 @@ centeredWrapper: {
     { translateY: -195 }   // half of addTaskcontainer height (390)
   ],
   zIndex: 10,
+  alignSelf: 'center'
 },
 taskContainer01: {
   flexDirection: 'column',
@@ -110,7 +112,8 @@ taskContainer02: {
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    alignSelf: 'center'
   },
   buttonItem:{
     margin: 5,
@@ -154,11 +157,13 @@ taskContainer02: {
     backgroundColor: '#fff',
     borderRadius: 20,
     height: 90,
+    width: '100%',
     padding: 15,
     paddingBottom: 10,
     display: 'flex',
     alignItems: 'flex-start',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    alignSelf: 'center'
   },
   dimOverlay: {
     position: 'absolute',
@@ -169,12 +174,129 @@ taskContainer02: {
     backgroundColor: 'rgba(0,0,0,0.3)', 
     zIndex: 5,
   },
-  delete_task:{
+  edittask:{
     position: 'absolute',
     bottom: 22.5,
     right: 25,
-    backgroundColor: '#cc1100',
     padding: 10,
     borderRadius: 10
+  },
+  profile_items:{
+    display: 'flex',
+    flexDirection: 'column',
+    top: '55%'
+  },
+  profile_image:{
+    width: 120, 
+    height: 120, 
+    backgroundColor: 'fff',
+    alignSelf: 'center',
+    borderRadius: 100,
+    borderColor: '#0007',
+    borderWidth: 3
+  },
+  profile_name:{
+    alignSelf: 'center',
+    fontSize: 24,
+    fontFamily: 'Kanit',
+  },
+  update_profile_pic:{
+    position: 'absolute',
+    bottom: -10,
+    right: -10,
+    borderRadius: 20,
+    padding: 6,
+    borderWidth: 2,
+    borderColor: '#0007',
+    backgroundColor: '#0007'
+  },
+    update_profile_name:{
+    position: 'absolute',
+    right: -25,
+  },
+  updateUsernameContainer: {
+  width: '100%',
+  height: '100%',
+  padding: 20,
+  backgroundColor: '#fff',
+  borderRadius: 16,
+  elevation: 10,
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 4 },
+  shadowOpacity: 0.3,
+  shadowRadius: 6,
+  alignSelf: 'center'
+},
+centeredWrapper: {
+  flex: 1,
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'center',
+  position: 'absolute',
+  alignSelf: 'center',
+  top: 400,
+  left: '50%',
+  transform: [
+    { translateX: -150 },  // half of addTaskcontainer width (300)
+    { translateY: -195 }   // half of addTaskcontainer height (390)
+  ],
+  zIndex: 10,
+},
+updateUsernameContainer01: {
+  flexDirection: 'column',
+  alignItems: 'flex-start', 
+},
+editTaskContainer: {
+  width: '100%',
+  height: '100%',
+  padding: 20,
+  backgroundColor: '#fff',
+  borderRadius: 16,
+  elevation: 10,
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 4 },
+  shadowOpacity: 0.3,
+  shadowRadius: 6,
+  alignSelf: 'center'
+},
+editTaskWrapper: {
+  flex: 1,
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'center',
+  position: 'absolute',
+  top: '50%',
+  width: '90%',
+  zIndex: 10,
+  alignSelf: 'center'
+},
+  editTasksbutton:{
+    borderRadius: 100,
+    backgroundColor: '#111460',
+    fontSize: 34,
+    alignItems:'center',
+    justifyContent: 'center',
+    margin: 5,
+    width: '30%',
+    height: 50
+  },
+  dataChartContainer:{
+    flex: 1, 
+    alignItems: "center",
+    alignSelf: 'center' ,
+    top: '20%'
+  },
+  dataSummaryContainer:{
+    backgroundColor: '#fff',
+    width: '90%',
+    padding: 15,
+    flex: 1,
+    flexDirection: 'column',
+    alignSelf: 'center',
+    borderRadius: 16,
+    top: '35%',
+    fontFamily: 'Kanit',
+    fontSize: 18,
+    marginVertical: 6
   }
 });

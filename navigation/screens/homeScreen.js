@@ -4,13 +4,19 @@ import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { styles } from '../../styles';
 import AddTask from '../addTask';
-import { collection, onSnapshot } from "firebase/firestore";
+import { doc, collection, onSnapshot } from "firebase/firestore";
 import { db } from '../../firebaseConfig';
 import { deleteTask } from '../../firebaseCRUD';
+import Entypo from '@expo/vector-icons/Entypo';
+import EditTasks from '../editTasks';
 
 export default function HomeScreen() {
   const [showAddTask, setShowAddTask] = useState(false);
   const [tasks, setTasks] = useState([]);
+  const [username, setUsername] = useState('ผู้ใช้')
+  const [showEditTask, setShowEditTask] = useState(false);
+  const [selectedTask, setSelectedTask] = useState(null);
+
   
   const fetchData = async () => {
     try {
@@ -36,9 +42,16 @@ export default function HomeScreen() {
     return () => unsubscribe();
   }, []);
 
-  const names = {
-    one: "วันชัย"
-  };
+  useEffect(() => {
+          const unsub = onSnapshot(doc(db, "profile", "profile"), (snap) => {
+          if (snap.exists()) {
+              setUsername(snap.data().username);
+          }
+          });
+  
+          return () => unsub(); 
+      }, []);
+
 
   return (
     <SafeAreaView
@@ -47,13 +60,12 @@ export default function HomeScreen() {
       ]}
     >
       <View style={styles.welcomeTextcontainer}>
-        <Text style={styles.welcomeTexthello}>สวัสดี {names.one}</Text>
+        <Text style={styles.welcomeTexthello}>สวัสดี {username}</Text>
         <Text style={styles.welcomeTexttask}>คุณมีงาน {tasks.length} อย่างที่ต้องทำ</Text>
       </View>
       
        <ScrollView style={{ paddingHorizontal: 20}}>
         {tasks.map(task => {
-          console.log(task);
           return(
             <View key={task.id} style={styles.taskBox}>
               <View>
@@ -63,9 +75,11 @@ export default function HomeScreen() {
                   ส่งภายในวันที่ {task.date?.day}/{task.date?.month}/{task.date?.year}
                 </Text>
               </View>
-              <View style={styles.delete_task}>
-                <TouchableOpacity onPress={() => deleteTask(task.id)}>
-                  <FontAwesome5 name="trash" size={24} color="#fff" />
+              <View style={styles.edittask}>
+                <TouchableOpacity onPress={() => {
+                  setShowEditTask(true); 
+                  setSelectedTask(task)}}>
+                  <Entypo name="dots-three-vertical" size={24} color="black" />
                 </TouchableOpacity>
               </View>              
             </View>
@@ -87,6 +101,13 @@ export default function HomeScreen() {
           </TouchableOpacity>
         </View>
       )}
+
+      {showEditTask && selectedTask &&
+        <View style={styles.dimOverlay} />
+      }
+      {showEditTask && selectedTask && 
+        <EditTasks task={selectedTask} onCancel={(task) => {setShowEditTask(false), setSelectedTask(task)}}/>
+      }
     </SafeAreaView>
   );
 }

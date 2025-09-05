@@ -26,3 +26,16 @@ export const updateTask = async (id, updatedData) => {
 export const deleteTask = async (id) => {
   await deleteDoc(doc(db, 'tasks', id));
 };
+
+export const updateUserName = async (updatedData) => {
+  const profileRef = doc(db, 'profile', 'profile');
+  await updateDoc(profileRef, updatedData);
+};
+
+export const addFinishedTask = async (task) => {
+  try {
+    await addDoc(collection(db, 'finished-tasks'), task);
+  } catch (error) {
+    console.error('Error adding task:', error);
+  }
+};
